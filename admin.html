@@ -1,0 +1,9 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moderacja chmury słów</title><style>body{font:17px system-ui;background:#14291c;color:#eee;margin:0}main{max-width:640px;margin:50px auto;padding:24px}button{font:inherit;padding:12px;border:0;border-radius:8px;background:#a7e77d;color:#14291c;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}h1{color:#a7e77d}</style><main><h1>Panel moderacji</h1><p>Konfiguracja konta administratora</p><button id="login">Zaloguj przez Google</button> <button id="logout" hidden>Wyloguj</button><pre id="status" role="status">Ładowanie…</pre></main><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,setPersistence,browserSessionPersistence} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+const app=initializeApp({apiKey:"AIzaSyCQKXhZ5JDwmu7ZoDmYxY9z8NMGiuKPMXE",authDomain:"cyber-ai-b6815.firebaseapp.com",databaseURL:"https://cyber-ai-b6815-default-rtdb.europe-west1.firebasedatabase.app",projectId:"cyber-ai-b6815",appId:"1:663034140480:web:5122dff0e97b3a8dfe8ca5"},'moderator');
+const auth=getAuth(app),login=document.getElementById('login'),logout=document.getElementById('logout'),status=document.getElementById('status');
+login.disabled=true;
+try{await setPersistence(auth,browserSessionPersistence);login.disabled=false;onAuthStateChanged(auth,u=>{const ok=u&&!u.isAnonymous;login.hidden=!!ok;logout.hidden=!u;status.textContent=ok?'UID administratora:\n'+u.uid:'Zaloguj się swoim kontem Google.';});}catch(e){status.textContent=e.code||e.message;}
+login.onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){status.textContent=e.code||e.message;}};logout.onclick=()=>signOut(auth).catch(e=>status.textContent=e.code||e.message);
+</script></html>
